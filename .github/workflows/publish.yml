@@ -1,0 +1,56 @@
+name: Publish
+
+# Publishes to npm when a merge to main carries a version that is not on the
+# registry yet. Every other push to main is a no-op.
+#
+# Authentication is npm trusted publishing (OIDC): there is no npm token in
+# this repository. npm trusts this exact workflow file in this repository, and
+# signs a provenance attestation linking each release to the commit and run
+# that built it. Renaming this file breaks publishing until the trusted
+# publisher on npmjs.com is updated to match.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets npm verify this run and sign provenance
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Is this version already on npm?
+        id: registry
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          published=$(npm view "$name" versions --json)
+          if node -e 'process.exit([].concat(JSON.parse(process.argv[1])).includes(process.argv[2]) ? 0 : 1)' "$published" "$version"; then
+            echo "$name@$version is already on npm. Nothing to publish." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$name@$version is not on npm yet. Publishing." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.registry.outputs.publish == 'true'
+        run: npm ci
+
+      # `prepack` runs `npm run check` first, so a failing build never ships.
+      - if: steps.registry.outputs.publish == 'true'
+        run: npm publish
