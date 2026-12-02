@@ -24,8 +24,8 @@ fs.mkdirSync(path.join(ESM, 'icons'), { recursive: true });
 
 fs.copyFileSync(path.join(ROOT, 'src/create-icon.js'), path.join(ESM, 'create-icon.js'));
 
-// stroke-width → strokeWidth, and black → currentColor (swapped for the
-// `color` prop at render time by create-icon.js).
+// stroke-width → strokeWidth, and black → currentColor (the default; swapped
+// for the `color` prop at render time by create-icon.js).
 const toReactAttrs = (attrs) =>
   Object.fromEntries(
     Object.entries(attrs).map(([name, value]) => [
@@ -63,7 +63,7 @@ const types = `import type { ForwardRefExoticComponent, RefAttributes, SVGProps 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   /** Width and height in pixels (or any CSS length). Defaults to 24. */
   size?: number | string;
-  /** Stroke/fill color. Defaults to "#000". Pass "currentColor" to inherit the text color. */
+  /** Stroke/fill color. Defaults to "currentColor", which follows the surrounding text color. */
   color?: string;
 }
 

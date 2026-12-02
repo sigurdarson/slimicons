@@ -71,7 +71,7 @@ Follow what is already there before inventing a pattern. `ls icons | grep <word>
 ## Runtime and build
 
 - `src/create-icon.js` is published unmodified in the ESM build, so keep its syntax at ES2018 or older and its only import `react`.
-- Components take `size` (default 24) and `color` (default `#000`) and pass everything else to the `<svg>`. Changing either default changes how every consumer's icons render; do not do it as a side effect of other work.
+- Components take `size` (default 24) and `color` (default `currentColor`, so icons follow the surrounding text color) and pass everything else to the `<svg>`. Changing either default changes how every consumer's icons render; do not do it as a side effect of other work.
 - `react` is a peer dependency and must stay one. Listing it under `dependencies` installs a second copy of React for consumers on a different major, and rendering then throws.
 - Dev dependencies are deliberately few (`svgo` for parsing, `esbuild` for the CJS bundle, `react` and `react-dom` for tests). Ask before adding one.
 

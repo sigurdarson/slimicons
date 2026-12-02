@@ -23,7 +23,8 @@ function paint(attrs, color) {
 export default function createIcon(name, nodes) {
   const Icon = forwardRef(function (props, ref) {
     const { size, color, ...rest } = props;
-    const children = nodes.map(([tag, attrs]) => createElement(tag, paint(attrs, color || '#000')));
+    // Without a `color` the shapes keep currentColor and follow the text color.
+    const children = nodes.map(([tag, attrs]) => createElement(tag, color ? paint(attrs, color) : attrs));
 
     return createElement(
       'svg',

@@ -29,10 +29,10 @@ export default App;
 
 ### Customizing icons
 
-| Prop    | Default  | Description                                       |
-| ------- | -------- | ------------------------------------------------- |
-| `size`  | `24`     | Width and height, in pixels or any CSS length.    |
-| `color` | `"#000"` | Icon color. Use `"currentColor"` to inherit text. |
+| Prop    | Default          | Description                                           |
+| ------- | ---------------- | ----------------------------------------------------- |
+| `size`  | `24`             | Width and height, in pixels or any CSS length.        |
+| `color` | `"currentColor"` | Icon color. By default it follows the text around it. |
 
 ```jsx
 <ArrowDown size={48} color='#FF0000' />

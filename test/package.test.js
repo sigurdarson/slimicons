@@ -41,9 +41,9 @@ test('every icon renders its source SVG, identically in ESM and CJS', () => {
     const markup = render(esm[icon.componentName]);
     assert.equal(markup, render(cjs[icon.componentName]), icon.name);
 
-    // Same shapes and attributes as the source file, with the default color.
+    // Same shapes and attributes as the source file, in the default color.
     const shapes = icon.nodes.map(([tag, attrs]) => {
-      const pairs = Object.entries(attrs).map(([name, value]) => `${name}="${value === 'black' ? '#000' : value}"`);
+      const pairs = Object.entries(attrs).map(([name, value]) => `${name}="${value === 'black' ? 'currentColor' : value}"`);
       return `<${[tag, ...pairs].join(' ')}></${tag}>`;
     });
     const expected = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${shapes.join('')}</svg>`;
