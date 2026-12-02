@@ -5,7 +5,7 @@ description: Adds, replaces, renames or removes icons in the slimicons set. Chec
 
 # Adding icons
 
-An icon is two things that ship together: the SVG in `icons/` and its entry in `icons.json`. An icon without tags and aliases cannot be found by search or by a coding assistant, so it is not finished. `npm run check` refuses it, and this procedure is how to get it right the first time.
+An icon is two things that go in together: the SVG in `icons/` and its entry in `icons.json`. `icons.json` is the one place tags and aliases live, and it is what search and coding assistants use to find an icon, so an icon without an entry is not finished. `npm run check` refuses it, and this procedure is how to get it right the first time.
 
 The rules themselves (SVG format, naming, tags and aliases, releasing) are in `AGENTS.md`. This file is the order to do things in and what to look for at each step.
 
@@ -23,9 +23,11 @@ The rules themselves (SVG format, naming, tags and aliases, releasing) are in `A
 
 ## 1. List what changed
 
+If the SVGs were handed to you somewhere outside the repo, copy them into `icons/` first. Then:
+
 ```bash
-git status --short icons icons.json
-git diff --name-status origin/main -- icons
+git status --short icons icons.json           # uncommitted work, including brand-new files
+git diff --name-status origin/main -- icons   # what the branch has already committed
 ```
 
 Sort every file into new, changed, renamed or removed. A renamed or removed file changes the public API. Unless that was asked for explicitly, stop and confirm before going further.
@@ -43,7 +45,7 @@ grep -n '"<name>"' icons.json   # is this name already an alias of another icon?
 
 - Follow the family's existing pattern (see Naming in `AGENTS.md`).
 - A `-1` on a name that also exists without it (`bar-chart-1` beside `bar-chart`), or a double suffix such as `bar-chart-2-1`, means the design tool renamed the export because the name was taken. Do not commit it. Ask the maintainer which icon keeps the name. A deliberate numbered series (`bars-1`, `bars-2`) is fine.
-- If the name is already an alias of another icon, the set may be about to get two icons for one idea. Compare the two drawings. If they mean the same thing, raise it. If they are different, remove the alias from the other icon in step 5.
+- If the name is already an alias of another icon, do not take it. The alias is there because people who type that name expect the other icon: `settings` finds `gear`, so a new `settings.svg` would silently change what they get. Leave that file out, carry on with the rest, and put the question in your report with a name that fits the family (`sliders-horizontal`, say). Do not remove or move the alias to make the check pass.
 
 ## 3. Normalize
 
@@ -70,6 +72,8 @@ Open `dist/preview.html` with whatever browser tool is available and look at it.
   --window-size=1400,900 --screenshot="$PWD/dist/preview.png" "file://$PWD/dist/preview.html"
 ```
 
+For an icon built from another one, include the base glyph: `check` next to `check-circle`.
+
 Check, against the neighbours:
 
 - Stroke weight and corner style match.
@@ -78,6 +82,8 @@ Check, against the neighbours:
 - You can say in a few words what it depicts. If you cannot, the tags will be guesses: ask.
 
 If something looks off, say so in the report. Do not edit path data to fix artwork unless asked.
+
+`npm run check` rebuilds `dist/` and deletes the preview with it. Rerun `npm run preview` if you need it again.
 
 ## 5. Write tags and aliases
 

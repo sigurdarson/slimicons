@@ -1,6 +1,6 @@
 # Working on slimicons
 
-slimicons is an icon set published to npm as React components. The SVG files in `icons/` are the only source of truth for the artwork, and `icons.json` for what each icon is called and found by: everything that ships is generated from them.
+slimicons is an icon set published to npm as React components. The SVG files in `icons/` are the only source of truth for the artwork, and everything that ships is generated from them. `icons.json` is the only source of truth for how each icon is found: its search tags and aliases. It is not in the npm package yet; it exists to feed the website's search and a manifest for coding assistants.
 
 ```
 icons/*.svg            the icons, one file each, canonical format (see below)

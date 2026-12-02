@@ -80,6 +80,7 @@ The SVG files in `icons/` are the source of truth; the components are generated 
 npm ci
 # add or replace SVGs in icons/ (raw Figma or Sketch exports are fine)
 npm run optimize   # clean them up into the canonical format
+# give each new icon tags and aliases in icons.json
 npm run preview    # writes dist/preview.html so you can look at them
 npm run check      # validate, build and test: the same thing CI runs
 ```
