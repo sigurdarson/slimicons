@@ -2,7 +2,7 @@
 // (open it in a browser, or screenshot it from an agent).
 //
 //   npm run preview                          every icon
-//   npm run preview -- arrow-up git-branch   only the named icons
+//   npm run preview -- arrow-up git-branch   only the named icons, in that order
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,8 @@ const { icons, problems } = loadIcons();
 const unknown = only.filter((name) => !icons.some((icon) => icon.name === name));
 failOn([...problems, ...unknown.map((name) => `icons/${name}.svg: no such icon`)]);
 
-const shown = only.length ? icons.filter((icon) => only.includes(icon.name)) : icons;
+// Named icons keep the order they were asked for, so neighbours sit side by side.
+const shown = only.length ? only.map((name) => icons.find((icon) => icon.name === name)) : icons;
 
 const inline = (svg, size) =>
   svg

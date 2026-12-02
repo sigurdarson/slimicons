@@ -42,7 +42,7 @@ grep -n '"<name>"' icons.json   # is this name already an alias of another icon?
 ```
 
 - Follow the family's existing pattern (see Naming in `AGENTS.md`).
-- A trailing `-1` or a double suffix such as `bar-chart-2-1` means the design tool renamed the export because the name was taken. Do not commit it. Ask the maintainer which icon keeps the name.
+- A `-1` on a name that also exists without it (`bar-chart-1` beside `bar-chart`), or a double suffix such as `bar-chart-2-1`, means the design tool renamed the export because the name was taken. Do not commit it. Ask the maintainer which icon keeps the name. A deliberate numbered series (`bars-1`, `bars-2`) is fine.
 - If the name is already an alias of another icon, the set may be about to get two icons for one idea. Compare the two drawings. If they mean the same thing, raise it. If they are different, remove the alias from the other icon in step 5.
 
 ## 3. Normalize
@@ -57,10 +57,10 @@ At this point `optimize` exits with an error like `"bell" has no tags`. That is 
 
 ## 4. Render and look
 
-Path data says nothing about whether an icon is right, and tags written from a file name are often wrong. Render the icons you are working on together with two or three neighbours from the same family:
+Path data says nothing about whether an icon is right, and tags written from a file name are often wrong. Render the icons you are working on together with two or three neighbours from the same family. They appear in the order you list them:
 
 ```bash
-npm run preview -- bell bell-off alert-circle
+npm run preview -- bell-off bell alert-circle
 ```
 
 Open `dist/preview.html` with whatever browser tool is available and look at it. With no browser tool, headless Chrome can screenshot it to a file you can read:

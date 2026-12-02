@@ -29,6 +29,8 @@ dist/                  build output, gitignored, never edit or commit
 
 There is no lint or format step beyond these.
 
+`npm ci` may warn that esbuild's install script was blocked. That is expected and the build works without it; do not approve install scripts to silence the warning.
+
 ## Adding icons
 
 This is the short version. The full procedure, including how to write good tags and what to report afterwards, is the `adding-icons` skill in `.claude/skills/adding-icons/SKILL.md`. Follow it whenever SVGs are added, replaced, renamed or removed, including as part of a release. If your tooling does not load skills, read that file directly.
@@ -54,7 +56,7 @@ Renaming or deleting a file in `icons/` renames or removes a public export, whic
 ```
 
 - 24×24 viewBox, always. A different viewBox means the shape was exported instead of its frame; re-export rather than rescaling path data.
-- Shapes only: `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`. Groups are flattened and unused `<defs>` (Sketch adds one to some exports) are dropped. Masks, clip paths, gradients, `<use>`, `<style>` and inline `style` are rejected.
+- Shapes only: `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`. Groups are removed and unused `<defs>` (Sketch adds one to some exports) are dropped. A group's `transform` is kept on each of its shapes, and path data is left exactly as exported, so two icons can be written differently and both be canonical. Masks, clip paths, gradients, `<use>`, `<style>` and inline `style` are rejected.
 - One color. `stroke` and `fill` are `black` or absent; black is what the `color` prop replaces at runtime. Any other color is rejected.
 - Two files with identical content are rejected, as are two file names that produce the same component name.
 
@@ -87,7 +89,8 @@ Follow what is already there before inventing a pattern. `ls icons | grep <word>
 - The object comes first, modifiers after: `calendar-add`, `folder-download`, `panel-left-close`.
 - Recurring modifiers: `-add`, `-remove`, `-not-allowed`, `-open`, `-close`, `-small`, `-circle`.
 - A `square-` prefix means the same glyph inside a rounded square: `square-bar-chart`.
-- A numeric suffix is an alternative drawing of the same idea: `bar-chart-2`, `camera-2`. A trailing `-1` or a double suffix like `bar-chart-2-1` means the design tool renamed an export because the name was taken. That is a naming conflict to resolve with the maintainer, not a name to commit.
+- A numeric suffix numbers alternative drawings of the same idea: `camera` and `camera-2`, or a numbered series such as `bars-1`, `bars-2` and `volume-1`, `volume-2`.
+- A suffix the design tool added because the name was taken is not a name: `-1` on a name that also exists without it (`bar-chart-1` beside `bar-chart`), or a double suffix like `bar-chart-2-1`. That is a naming conflict to resolve with the maintainer, not something to commit.
 
 ## Runtime and build
 
