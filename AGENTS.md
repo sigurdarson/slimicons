@@ -11,6 +11,7 @@ scripts/lib/metadata.js  reads, validates and formats icons.json
 scripts/optimize.js    rewrites icons/*.svg and icons.json into canonical format
 scripts/build.js       generates dist/ (ESM, CJS, type definitions)
 scripts/preview.js     writes dist/preview.html, a contact sheet for looking at icons
+.claude/skills/        step-by-step procedures for agents (adding-icons)
 test/                  node:test suites
 dist/                  build output, gitignored, never edit or commit
 ```
@@ -29,6 +30,8 @@ dist/                  build output, gitignored, never edit or commit
 There is no lint or format step beyond these.
 
 ## Adding icons
+
+This is the short version. The full procedure, including how to write good tags and what to report afterwards, is the `adding-icons` skill in `.claude/skills/adding-icons/SKILL.md`. Follow it whenever SVGs are added, replaced, renamed or removed, including as part of a release. If your tooling does not load skills, read that file directly.
 
 1. Put the SVG in `icons/` named in lowercase kebab-case, e.g. `icons/arrow-up-right.svg`. The file name is the public API: it becomes the `ArrowUpRight` export. Raw exports from Figma or Sketch are fine as they are.
 2. Run `npm run optimize`. It strips editor metadata, flattens groups and rewrites the file into the canonical format. If it reports a problem, the message says which file and why; most are fixed in the design tool, not by editing the SVG.
