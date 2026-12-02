@@ -79,7 +79,13 @@ Follow what is already there before inventing a pattern. `ls icons | grep <word>
 
 Releases are cut by the maintainer. Do not bump `version`, tag, or publish unless asked.
 
-When asked: new icons are a minor version, fixes to existing artwork or tooling are a patch, and a renamed or removed icon or a changed default is a major. The convention so far is a PR titled with the version, then a git tag and GitHub release with the same bare number (`1.6.0`, no `v`), then `npm publish`, which runs `npm run check` first through `prepack`.
+When asked: new icons are a minor version, fixes to existing artwork or tooling are a patch, and a renamed or removed icon or a changed default is a major.
+
+A release is a PR titled with the bare version (`2.1.0`, no `v`) that bumps `version` with `npm version <version> --no-git-tag-version`, with the release notes as its description. Merging it publishes: `.github/workflows/publish.yml` runs on every push to `main` and publishes to npm whenever the version in `package.json` is not on the registry yet. `npm run check` runs first through `prepack`, so a failing build does not ship. Because of this, a version bump on `main` is a release; never bump the version in a PR that is not meant to be one.
+
+- Do not run `npm publish` by hand. The workflow authenticates with npm trusted publishing (no token exists anywhere) and npm attaches a provenance attestation tying the release to its commit. A local publish has neither.
+- npm trusts the workflow by file name. Renaming or moving `publish.yml` breaks publishing until the trusted publisher in the package settings on npmjs.com is changed to match.
+- The git tag and GitHub release, named with the same bare version, are still created by hand after the publish.
 
 ## Outside this repo
 
