@@ -1,4 +1,4 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 15V10.8C6 9.11984 6 8.27976 6.32698 7.63803C6.6146 7.07354 7.07354 6.6146 7.63803 6.32698C8.27976 6 9.11984 6 10.8 6H15" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M18 18L7 7" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0,9 L0,4.8 C0,3.11984 0,2.27976 0.32698,1.63803 C0.6146,1.07354 1.07354,0.6146 1.63803,0.32698 C2.27976,0 3.11984,0 4.8,0 L9,0" transform="translate(6, 6)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="12" y1="12" x2="1" y2="1" transform="translate(6, 6)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

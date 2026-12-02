@@ -1,5 +1,5 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 8H6C5.44772 8 5 8.44772 5 9V10C5 10.5523 5.44772 11 6 11H18C18.5523 11 19 10.5523 19 10V9C19 8.44772 18.5523 8 18 8Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M5 5H19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M18 14H6C5.44772 14 5 14.4477 5 15V18C5 18.5523 5.44772 19 6 19H18C18.5523 19 19 18.5523 19 18V15C19 14.4477 18.5523 14 18 14Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13,3.5 L1,3.5 C0.44772,3.5 0,3.94772 0,4.5 L0,5.5 C0,6.0523 0.44772,6.5 1,6.5 L13,6.5 C13.5523,6.5 14,6.0523 14,5.5 L14,4.5 C14,3.94772 13.5523,3.5 13,3.5 Z" transform="translate(5, 4.5)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="0" y1="0.5" x2="14" y2="0.5" transform="translate(5, 4.5)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13,9.5 L1,9.5 C0.44772,9.5 0,9.9477 0,10.5 L0,13.5 C0,14.0523 0.44772,14.5 1,14.5 L13,14.5 C13.5523,14.5 14,14.0523 14,13.5 L14,10.5 C14,9.9477 13.5523,9.5 13,9.5 Z" transform="translate(5, 4.5)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
