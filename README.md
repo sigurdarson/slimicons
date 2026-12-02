@@ -1,107 +1,90 @@
 # slimicons
 
-Slim icons is a free &amp; open source icon library by [Gunnar](https://twitter.com/GSigurdarson).
+Slim icons is a free &amp; open source icon library by [Gunnar](https://twitter.com/GSigurdarson). Browse the full set at [slimicons.com](https://slimicons.com).
 
-## Instalation
-
-First, install the icon package from npm:
+## Installation
 
 ```bash
 npm install slimicons
 ```
 
-### Usage
+The React components need `react` 16.8 or newer, which your project already provides.
 
-To use the icon components in your React project, import the specific icons you need from the package and use them as you would use any other React component.
+## Usage
 
-Here's an example of how to import and use the ArrowDown icon:
+Import the icons you need and use them like any other React component. Unused icons are tree-shaken out of your bundle.
 
-```javascript
-import React from 'react';
+```jsx
 import { ArrowDown } from 'slimicons';
 
-const App = () => {
-  return (
-    <div>
-      <h1>Hello, world!</h1>
-      <ArrowDown size={24} color='#000000' />
-    </div>
-  );
-};
+const App = () => (
+  <div>
+    <h1>Hello, world!</h1>
+    <ArrowDown />
+  </div>
+);
 
 export default App;
 ```
 
-### Customizing Icons
+### Customizing icons
 
-You can customize the size and color of the icons using the size and color props, respectively.
+| Prop    | Default  | Description                                       |
+| ------- | -------- | ------------------------------------------------- |
+| `size`  | `24`     | Width and height, in pixels or any CSS length.    |
+| `color` | `"#000"` | Icon color. Use `"currentColor"` to inherit text. |
 
-For example, to change the size and color of the ArrowDown icon, you can pass the desired values as props:
-
-```javascript
+```jsx
 <ArrowDown size={48} color='#FF0000' />
 ```
 
-This will render the ArrowDown icon with a size of 48x48 pixels and a red color.
+Every other prop, including `ref`, is passed to the underlying `<svg>` element, so you can add a class, event handlers or accessibility attributes:
 
-You can also pass additional props to the icon component, and they will be passed down to the underlying SVG element. For example, if you want to add a custom class or a data-\* attribute, you can do so like this:
-
-```javascript
-<ArrowDown className='custom-class' data-test-id='arrow-icon' />
+```jsx
+<ArrowDown className='custom-class' data-test-id='arrow-icon' aria-hidden />
 ```
 
-This will render the ArrowDown icon with a custom-class CSS class and a data-test-id attribute set to arrow-icon
+### TypeScript
 
-### Example
+Type definitions are included. `IconProps` and `Icon` are exported for typing your own wrappers:
 
-```javascript
-import React from 'react';
-import { ArrowDown, AnotherIcon } from 'slimicons';
+```tsx
+import { ArrowDown, type Icon, type IconProps } from 'slimicons';
 
-const App = () => {
-  return (
-    <div>
-      <h1>Hello, world!</h1>
-      <ArrowDown
-        size={48}
-        color='#FF0000'
-        className='custom-class'
-        data-test-id='arrow-icon'
-      />
-      <AnotherIcon size={32} color='#00FF00' />
-    </div>
-  );
-};
-
-export default App;
+const Button = ({ icon: IconComponent }: { icon: Icon }) => <IconComponent size={16} />;
 ```
 
-## Alternatively
+## Without React
 
-Another way to use the icons is to navigate to [slimicons.com](https://slimicons.com) and copy the desired icon into your preferred design tool or directly to your HTML code.
+The raw SVG files ship in the package too:
+
+```js
+import arrowDown from 'slimicons/icons/arrow-down.svg';
+```
+
+Or go to [slimicons.com](https://slimicons.com) and copy an icon into your design tool or straight into your HTML:
 
 ```html
-<svg
-  fill="none"
-  height="24"
-  viewBox="0 0 24 24"
-  width="24"
-  xmlns="http://www.w3.org/2000/svg"
->
-  <path
-    clip-rule="evenodd"
-    d="m3 6.75c-.41421 0-.75.33579-.75.75s.33579.75.75.75h18c.4142 0 .75-.33579.75-.75s-.3358-.75-.75-.75zm0 9c-.41421 0-.75.3358-.75.75s.33579.75.75.75h18c.4142 0 .75-.3358.75-.75s-.3358-.75-.75-.75zm-.75-2.25c0-.4142.33579-.75.75-.75h18c.4142 0 .75.3358.75.75s-.3358.75-.75.75h-18c-.41421 0-.75-.3358-.75-.75zm.75-3.75c-.41421 0-.75.3358-.75.75s.33579.75.75.75h18c.4142 0 .75-.3358.75-.75s-.3358-.75-.75-.75z"
-    fill="#000"
-    fill-rule="evenodd"
-  />
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M5 12H19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M5 8H19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M5 16H19" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 ```
 
-## Plans going forward
+## Contributing
 
-- [ ] Expand the library
-- [x] React components
-- [x] NPM package
+The SVG files in `icons/` are the source of truth; the components are generated from them.
+
+```bash
+npm ci
+# add or replace SVGs in icons/ (raw Figma or Sketch exports are fine)
+npm run optimize   # clean them up into the canonical format
+npm run preview    # writes dist/preview.html so you can look at them
+npm run check      # validate, build and test: the same thing CI runs
+```
+
+Icons live on a 24×24 grid, use a single color, and are drawn with 1.5px strokes. [AGENTS.md](AGENTS.md) has the full conventions for naming, format and releases, for people and coding agents alike.
 
 ## License
 
