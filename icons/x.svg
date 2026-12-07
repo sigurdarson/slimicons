@@ -1,5 +1,4 @@
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0.2196675,18.2196975 C-0.0732225,18.5125975 -0.0732225,18.9873975 0.2196675,19.2802975 C0.5125575,19.5731975 0.9874375,19.5731975 1.2803275,19.2802975 L0.2196675,18.2196975 Z M1.2803275,19.2802975 L9.2802975,11.2802975 L8.2196975,10.2196975 L0.2196675,18.2196975 L1.2803275,19.2802975 Z" transform="translate(2.25, 2.25)" fill="black"/>
-<path d="M19.2802975,1.2803275 C19.5731975,0.9874375 19.5731975,0.5125575 19.2802975,0.2196675 C18.9873975,-0.0732225 18.5125975,-0.0732225 18.2196975,0.2196675 L19.2802975,1.2803275 Z M11.2802975,9.2802975 L19.2802975,1.2803275 L18.2196975,0.2196675 L10.2196975,8.2196975 L11.2802975,9.2802975 Z" transform="translate(2.25, 2.25)" fill="black"/>
-<polygon points="4.7499975 0.7499975 18.7499975 18.7499975 14.7499975 18.7499975 0.7499975 0.7499975" transform="translate(2.25, 2.25)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="0 0 5 0 18 18 13 18" transform="translate(3, 3)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18,0 L12.6,5.4 M5.4,12.6 L0,18" transform="translate(3, 3)" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -64,7 +64,7 @@ House style, which the tooling does not check, so check it by eye:
 
 - Strokes are 1.5 wide with round caps and joins.
 - Dots are drawn two ways: zero-length lines with a thicker stroke (`more-horizontal.svg`) or small filled circles (`message-dots.svg`). Match whichever the neighbouring icons in the same family use.
-- Everything else is a stroke. Do not convert strokes to outlines: an outlined stroke is a filled shape that no longer follows the stroke weight. `x.svg` is the one leftover drawn that way.
+- Everything else is a stroke. Do not convert strokes to outlines: an outlined stroke is a filled shape that no longer follows the stroke weight.
 - Artwork keeps roughly 3 units of padding inside the 24 grid.
 
 ## Tags and aliases
